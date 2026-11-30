@@ -24,3 +24,15 @@ Then answer or start work. Don't read the rest of the repo until the task needs 
 ## Before you stop
 Add one dated line to NOW.md for each change that matters (`- YYYY-MM-DD what changed (source: ...)`), newest
 first. Keep it to 40 lines; move older lines to LOG.md. Commit NOW.md with the work.
+
+## Deploy
+No automated deploy. The app ships as a bundle (`make-bundle.ps1`); merge to main only after the gate passes.
+
+## CI
+`.github/workflows/test.yml` runs the gate on push and pull request. It needs poppler, ImageMagick and tesseract
+(the suite fails on skipped tests, so a machine without them is red by design; `BSO_ALLOW_SKIPS=1` accepts that knowingly).
+
+## Standards exceptions
+- python.md: Python is only 8 dev-time helper scripts (`tools/synth`, `tools/recipes/from_designs.py`, one test-fixture
+  maker), never shipped and not part of the engine. No pyproject, pytest, type checker or src layout for them.
+- No renv.lock: the app is deployed from the bundle, not rebuilt from a lockfile. Revisit if CI package drift bites.

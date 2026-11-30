@@ -111,3 +111,9 @@ make-bundle.log
 # Python bytecode from the dev-time corpus generator (tools/synth). Never shipped.
 __pycache__/
 *.pyc
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+.Renviron
