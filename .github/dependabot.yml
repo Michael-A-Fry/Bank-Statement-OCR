@@ -1,0 +1,14 @@
+# Weekly grouped bumps; a 7-day cooldown skips brand-new releases (supply-chain hygiene).
+# mise.toml (uv, just) is not covered by Dependabot: run `mise up --bump` now and then.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { hooks: { patterns: ["*"] } }

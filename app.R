@@ -1952,7 +1952,7 @@ server <- function(input, output, session) {
   }
   observeEvent(input$adm_fix_accept, .fix_act(
     function(id) fix_accept(id, LAYOUTS_DIR, by = who_now()),
-    function(r) sprintf("%s statement design saved", .layout_bank_display(sub("_[0-9]+(@.*)?$", "", as.character(r$ref %||% "")[1]))))) 
+    function(r) sprintf("%s statement design saved", .layout_bank_display(sub("_[0-9]+(@.*)?$", "", as.character(r$ref %||% "")[1])))))
   observeEvent(input$adm_fix_discard, .fix_act(
     function(id) fix_discard(id, LAYOUTS_DIR),
     function(r) "Discarded. Nothing was learned from it."))

@@ -1,26 +1,20 @@
-# Bank-Statement-OCR: pure-R engine that turns bank and card statements into proven, structured Excel, CSV and JSON
-folder: ~/code/Bank-Statement-OCR
-register: TODO.md
+# Bank-Statement-OCR (Statement Studio): pure-R engine turning bank and card statements into proven Excel, CSV and JSON
+PUBLIC repo. Start with README.md, then docs/design.md (technical map) and docs/context/charter.md (must / never).
 
-## At the start of every session, before anything else
-1. `git log --oneline -8` (what changed lately).
-2. The open items in the register named above (unticked `- [ ]` rows, or table rows whose status is open/to do/waiting).
-3. NOW.md: the dated session notes. A note older than 14 days may be out of date: check it against its source
-   (the commit, the register row, the mail) before you trust it or act on it.
-Then answer or start work. Don't read the rest of the repo until the task needs it.
+## Map
+- app.R (Shiny app), run.R (CLI), R/ (engine), recipes/ (one per bank design), dictionaries/, config/ (example only).
+- tests/testthat (+ fixtures, expected outputs); docs/ (overview, design, story, for-analysts, operational, context).
+- CHANGELOG.md: history and measured figures. docs/adr/: decisions with their why.
 
-## What this is
-- Statement Studio: each bank design is a recipe; every reading is proven by the statement's own arithmetic (running balance, opening plus movements equals closing).
-- Entry points: `app.R` (the app), `run.R` (CLI). Recipes in `recipes/`, status in `RECIPES-STATUS.md`, history in `CHANGELOG.md`.
+## Run
+- `just run` (app) or `Rscript run.R <file> [bank] [outdir]`. Deploying: docs/operational/deploy-on-the-qlik-server.md.
 
-## How to run and check
-- Run: `Rscript run.R <file> [bank] [outdir]`; the app starts from `app.R`.
-- Gate: `Rscript tests/run_tests.R` exits 0 (testthat over `tests/testthat`).
+## Check
+- `just check` = pre-commit (hygiene + gitleaks) + `Rscript tests/run_tests.R` (fails on any failure, error or skip).
+  CI runs the same on GitHub-hosted runners (public repo). Needs R + tesseract + poppler (see justfile header).
 
-## Rules for this repo
-- Public repo: synthetic statements only, never real account data. No Python and no machine learning in the engine.
-- Never a silently wrong figure: an unproven reading is shown to a person, not guessed.
-
-## Before you stop
-Add one dated line to NOW.md for each change that matters (`- YYYY-MM-DD what changed (source: ...)`), newest
-first. Keep it to 40 lines; move older lines to LOG.md. Commit NOW.md with the work.
+## Rules
+- Public: synthetic statements only, never real account data (samples/_private_staging/ is git-ignored).
+- No Python and no machine learning in the engine. Never a silently wrong figure: unproven readings go to a person.
+- Docs are tested (links, indexes, figures): a moved or renamed page must be relinked or the suite fails.
+- Commit with explicit paths (no `git add -A`/`.`), no force-push, no AI co-author trailers; author Michael Fry.

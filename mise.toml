@@ -1,0 +1,4 @@
+# Toolchain pins for this repo (homelab ADR 0102). `mise install` installs them; `mise up --bump` updates them.
+[tools]
+uv = "0.13.15"
+just = "1.59.0"

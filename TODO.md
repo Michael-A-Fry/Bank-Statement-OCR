@@ -1,1 +1,0 @@
-# TODO: Bank-Statement-OCR
