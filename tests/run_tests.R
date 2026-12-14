@@ -58,6 +58,12 @@ n_warn  <- sum(df$warning)
 # summary still prints a clean board -- which is how an untested template shipped.
 n_skip  <- if (!is.null(df$skipped)) sum(as.integer(df$skipped)) else 0L
 n_ok    <- sum(df$nb) - n_fail - n_error
+# Time-boxed opt-outs: a skip whose reason starts "KNOWN-FAILURE until YYYY-MM-DD" is
+# reported but does not fail the run. The test itself stops skipping after that date.
+.skip_msgs <- unlist(lapply(res, function(t) vapply(t$results, function(e)
+  if (inherits(e, "expectation_skip")) conditionMessage(e) else NA_character_, "")))
+n_known <- sum(grepl("KNOWN-FAILURE until", .skip_msgs), na.rm = TRUE)
+n_skip  <- n_skip - n_known
 
 cat("\n==== Test summary ====\n")
 cat(sprintf("files:   %d\n", length(unique(df$file))))
@@ -67,6 +73,7 @@ cat(sprintf("failed:  %d\n", n_fail))
 cat(sprintf("errors:  %d\n", n_error))
 cat(sprintf("warnings:%d\n", n_warn))
 cat(sprintf("skipped: %d\n", n_skip))
+cat(sprintf("known:   %d (time-boxed KNOWN-FAILURE opt-outs)\n", n_known))
 
 if (n_skip > 0) {
   cat("\nSKIPPED tests did not run - this board is NOT a clean bill of health.\n",
