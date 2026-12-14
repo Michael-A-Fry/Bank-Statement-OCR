@@ -15,7 +15,8 @@ PUBLIC repo. Start with README.md, then docs/design.md (technical map) and docs/
 - `just run` (app) or `Rscript run.R <file> [bank] [outdir]`. Deploying: docs/operational/deploy-on-the-qlik-server.md.
 
 ## Check
-- `just check` = pre-commit (hygiene + gitleaks) + `Rscript tests/run_tests.R` (fails on any failure, error or skip).
+- `just check` = pre-commit (hygiene + gitleaks) + `Rscript tests/run_tests.R` (fails on any failure, error or skip;
+  a dated `KNOWN-FAILURE until YYYY-MM-DD` skip is a time-boxed opt-out).
   CI runs the same on GitHub-hosted runners (public repo). Needs R + tesseract + poppler (see justfile header).
 
 ## Rules
