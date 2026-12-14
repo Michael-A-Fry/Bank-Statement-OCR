@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    # PUBLIC repo: GitHub-hosted runners only. Never use the homelab's [self-hosted, homelab-ci] runners for a public
+    # repo (anyone's pull request could run code on them).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      - name: R, tesseract and poppler (distro packages)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends r-base-core tesseract-ocr tesseract-ocr-eng poppler-utils python3-reportlab \
+            r-cran-testthat r-cran-yaml r-cran-jsonlite r-cran-openxlsx r-cran-readxl r-cran-pdftools r-cran-magick \
+            r-cran-openssl r-cran-digest r-cran-zip r-cran-shiny r-cran-dt r-cran-htmltools
+      - run: just check
+        env:
+          NOT_CRAN: "true" # also run the OS-enforced job-cap test (test-jobs.R)
