@@ -19,3 +19,11 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: agents-md-cap
+        name: AGENTS.md stays at 30 lines or fewer (cut a line before adding one)
+        entry: sh -c 'test "$(wc -l < AGENTS.md)" -le 30'
+        language: system
+        pass_filenames: false
+        files: ^AGENTS\.md$
